@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile | WebDev Final Exam by Josh Ganhinhin</title>
+<link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="../index.html"><img src="../assets/img/logo.svg"> WebDev Final Exam by Josh Ganhinhin</a>
+<div>
+<a href="feed.html">Feed</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="login.html">Log in</a>
+<a href="signup.html">Sign up</a>
+<a href="#" onclick="localStorage.clear(); document.location.href='login.html'">Log out</a>
+</div>
+</div>
+
+<div class="main">
+<h1>My Profile</h1>
+<div class="card">
+<h2 id="who">Username</h2>
+<h2>Bio</h2>
+<p id="bioText">No bio yet.</p>
+<input id="bio" type="text" placeholder="Write your bio"><br>
+<p id="msg"></p>
+<button type="button" onclick="saveBio(document.getElementById('bio').value)">Save</button>
+</div>
+</div>
+
+<p class="footer">WebDev Final Exam by Josh Ganhinhin</p>
+
+<script>
+
+if (!localStorage.getItem("user")) {
+  document.location.href = "login.html";
+}
+
+async function showProfile() {
+  try {
+    const response = await fetch("http://127.0.0.1:8000/profile/" + localStorage.getItem("id"));
+    const result = await response.json();
+    document.getElementById("who").innerText = result.name;
+    if (result.bio != "") {
+      document.getElementById("bioText").innerText = result.bio;
+    }
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+async function saveBio(bio) {
+  const postData = {
+    id: localStorage.getItem("id"),
+    bio: bio
+  };
+
+  const data = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(postData)
+  }
+
+  try {
+    await fetch("http://127.0.0.1:8000/profile", data);
+    document.getElementById("bioText").innerText = bio;
+    document.getElementById("msg").innerHTML = "Bio saved!";
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+showProfile();
+</script>
+</body>
+</html>

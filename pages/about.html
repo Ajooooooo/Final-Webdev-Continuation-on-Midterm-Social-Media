@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About | WebDev Final Exam by Josh Ganhinhin</title>
+<link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="../index.html"><img src="../assets/img/logo.svg"> WebDev Final Exam by Josh Ganhinhin</a>
+<div>
+<a href="feed.html">Feed</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="login.html">Log in</a>
+<a href="signup.html">Sign up</a>
+<a href="#" onclick="localStorage.clear(); document.location.href='login.html'">Log out</a>
+</div>
+</div>
+
+<div class="main">
+<div class="card">
+<h1>About this project</h1>
+<p>AI systems increasingly harvest personal data. This is a final project showing a social app can work without collecting it. It has a FastAPI backend and a SQLite database.</p>
+<a href="#principles">Go to Principles</a>
+<h2 id="principles">Principles</h2>
+<ul>
+<li>Data minimization: no email needed</li>
+<li>Security: passwords are hashed</li>
+<li>User control: only you can delete your posts</li>
+</ul>
+<h2>Project limits</h2>
+<p>This is a school project, not ready for real users.</p>
+</div>
+</div>
+
+<p class="footer">WebDev Final Exam by Josh Ganhinhin</p>
+
+</body>
+</html>

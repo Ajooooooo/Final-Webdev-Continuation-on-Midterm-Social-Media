@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign up | WebDev Final Exam by Josh Ganhinhin</title>
+<link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="../index.html"><img src="../assets/img/logo.svg"> WebDev Final Exam by Josh Ganhinhin</a>
+<div>
+<a href="feed.html">Feed</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="login.html">Log in</a>
+<a href="signup.html">Sign up</a>
+<a href="#" onclick="localStorage.clear(); document.location.href='login.html'">Log out</a>
+</div>
+</div>
+
+<div class="main">
+<div class="card">
+<h1>Sign up</h1>
+Username<br>
+<input id="name" type="text"><br>
+Password<br>
+<input id="password" type="password"><br>
+<input id="agree" type="checkbox" class="small"> I agree to keep things kind<br>
+<p id="msg" style="color:red;"></p>
+<button type="button" onclick="signup(document.getElementById('name').value, document.getElementById('password').value, document.getElementById('agree').checked)">Sign up</button>
+</div>
+</div>
+
+<p class="footer">WebDev Final Exam by Josh Ganhinhin</p>
+
+<script>
+async function signup(name, password, agree) {
+  let msg = document.getElementById("msg");
+  if (name == "" || password == "") {
+    msg.innerHTML = "Please type a username and password.";
+    return;
+  }
+  if (agree == false) {
+    msg.innerHTML = "Please tick the checkbox to agree.";
+    return;
+  }
+
+  const postData = {
+    name: name,
+    password: password
+  };
+
+  const data = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(postData)
+  }
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/usersRegister", data);
+    const result = await response.json();
+    if (result.status == "success") {
+      alert("Account created");
+      document.location.href = "login.html";
+    } else {
+      msg.innerHTML = "Username is already taken.";
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    msg.innerHTML = "Cannot reach the server.";
+  }
+}
+</script>
+</body>
+</html>

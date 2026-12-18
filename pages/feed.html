@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feed | WebDev Final Exam by Josh Ganhinhin</title>
+<link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="../index.html"><img src="../assets/img/logo.svg"> WebDev Final Exam by Josh Ganhinhin</a>
+<div>
+<a href="feed.html">Feed</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="login.html">Log in</a>
+<a href="signup.html">Sign up</a>
+<a href="#" onclick="localStorage.clear(); document.location.href='login.html'">Log out</a>
+</div>
+</div>
+
+<div class="main">
+<div class="card">
+<input id="text" type="text" placeholder="Share an idea..."><br>
+<button type="button" onclick="addPost(document.getElementById('text').value)">Post</button>
+</div>
+<div id="posts"></div>
+</div>
+
+<p class="footer">WebDev Final Exam by Josh Ganhinhin</p>
+
+<script>
+if (!localStorage.getItem("user")) {
+  document.location.href = "login.html";
+}
+
+async function showPosts() {
+  try {
+    const response = await fetch("http://127.0.0.1:8000/posts");
+    const result = await response.json();
+
+    let box = document.getElementById("posts");
+    box.innerHTML = "";
+    for (let i = 0; i < result.length; i++) {
+  
+      let button = "";
+      if (result[i].user_id == localStorage.getItem("id")) {
+        button = "<button type='button' onclick='deletePost(" + result[i].id + ")'>Delete</button>";
+      }
+      box.innerHTML += "<div class='card'><b class='who'></b><p class='said'></p>" + button + "</div>";
+    }
+
+    
+    let names = document.getElementsByClassName("who");
+    let texts = document.getElementsByClassName("said");
+    for (let i = 0; i < result.length; i++) {
+      names[i].innerText = result[i].name;
+      texts[i].innerText = result[i].text;
+    }
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+async function addPost(text) {
+  if (text == "") {
+    alert("Write something first!");
+    return;
+  }
+
+  const postData = {
+    text: text,
+    user_id: localStorage.getItem("id")
+  };
+
+  const data = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(postData)
+  }
+
+  try {
+    await fetch("http://127.0.0.1:8000/posts", data);
+    document.getElementById("text").value = "";
+    showPosts();
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+async function deletePost(id) {
+  try {
+    const response = await fetch("http://127.0.0.1:8000/posts/" + id + "/" + localStorage.getItem("id"), { method: "DELETE" });
+    const result = await response.json();
+    if (result.status == "success") {
+      showPosts();
+    } else {
+      alert("You can only delete your own posts.");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+showPosts();
+</script>
+</body>
+</html>

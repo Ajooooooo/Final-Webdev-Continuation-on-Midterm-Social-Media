@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Log in | WebDev Final Exam by Josh Ganhinhin</title>
+<link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+
+<div class="header">
+<a href="../index.html"><img src="../assets/img/logo.svg"> WebDev Final Exam by Josh Ganhinhin</a>
+<div>
+<a href="feed.html">Feed</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="login.html">Log in</a>
+<a href="signup.html">Sign up</a>
+<a href="#" onclick="localStorage.clear(); document.location.href='login.html'">Log out</a>
+</div>
+</div>
+
+<div class="main">
+<div class="card">
+<h1>Log in</h1>
+Username<br>
+<input id="name" type="text"><br>
+Password<br>
+<input id="password" type="password"><br>
+<p id="msg" style="color:red;"></p>
+<button type="button" onclick="login(document.getElementById('name').value, document.getElementById('password').value)">Log in</button>
+</div>
+</div>
+
+<p class="footer">WebDev Final Exam by Josh Ganhinhin</p>
+
+<script>
+async function login(name, password) {
+  const postData = {
+    name: name,
+    password: password
+  };
+
+  const data = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(postData)
+  }
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/usersLogin", data);
+    const result = await response.json();
+    if (result.status == "success") {
+      localStorage.setItem("user", name);
+      localStorage.setItem("id", result.id);
+      document.location.href = "feed.html";
+    } else {
+      document.getElementById("msg").innerHTML = "Wrong username or password.";
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    document.getElementById("msg").innerHTML = "Cannot reach the server.";
+  }
+}
+</script>
+</body>
+</html>
